@@ -27,10 +27,10 @@ class TestAuthorization:
     @allure.title("Successful user authorization")
     @allure.severity(Severity.BLOCKER)
     def test_successful_authorization(
-        self,
-        dashboard_page: DashboardPage,
-        registration_page: RegistrationPage,
-        login_page: LoginPage,
+            self,
+            dashboard_page: DashboardPage,
+            registration_page: RegistrationPage,
+            login_page: LoginPage,
     ):
         registration_page.visit(AppRoute.REGISTRATION)
         registration_page.registration_form.fill(
@@ -54,6 +54,7 @@ class TestAuthorization:
         dashboard_page.navbar.check_visible(username=settings.test_user.username)
         dashboard_page.sidebar.check_visible()
 
+    @pytest.mark.xdist_group(name="authorization-group")
     @pytest.mark.parametrize(
         "email, password",
         [
@@ -66,7 +67,7 @@ class TestAuthorization:
     @allure.title("User login with wrong email or password")
     @allure.severity(Severity.CRITICAL)
     def test_wrong_email_or_password_authorization(
-        self, login_page: LoginPage, email: str, password: str
+            self, login_page: LoginPage, email: str, password: str
     ):
         login_page.visit(AppRoute.LOGIN)
         login_page.login_form.fill(email=email, password=password)
@@ -78,7 +79,7 @@ class TestAuthorization:
     @allure.title("Navigate from authorization to registration")
     @allure.severity(Severity.NORMAL)
     def test_navigate_from_authorization_to_registration(
-        self, login_page: LoginPage, registration_page: RegistrationPage
+            self, login_page: LoginPage, registration_page: RegistrationPage
     ):
         login_page.visit(AppRoute.LOGIN)
         login_page.click_registration_link()

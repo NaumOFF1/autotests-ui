@@ -1,15 +1,16 @@
 import allure
 from playwright.sync_api import Playwright, Page
 
-from config import settings  # Импортируем настройки
+from config import settings, Browser  # Импортируем настройки
 
 
 def initialize_playwright_page(
         playwright: Playwright,
         test_name: str,
+        browser_type: Browser,
         storage_state: str | None = None
 ) -> Page: # type: ignore
-    browser = playwright.chromium.launch(headless=settings.headless)
+    browser = playwright[browser_type].launch(headless=settings.headless)
     context = browser.new_context(
         storage_state=storage_state,
         record_video_dir=settings.videos_dir,

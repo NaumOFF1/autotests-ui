@@ -22,10 +22,11 @@ from tools.routes import AppRoute
 @allure.suite(AllureFeature.AUTHENTICATION)
 @allure.sub_suite(AllureStory.REGISTRATION)
 class TestRegistration:
+    @pytest.mark.xdist_group(name="authorization-group")
     @allure.severity(Severity.CRITICAL)
     @allure.title("Successful user registration")
     def test_successful_registration(
-        self, registration_page: RegistrationPage, dashboard_page: DashboardPage
+            self, registration_page: RegistrationPage, dashboard_page: DashboardPage
     ):
         registration_page.visit(AppRoute.REGISTRATION)
         registration_page.registration_form.fill(
