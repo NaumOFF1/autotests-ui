@@ -13,7 +13,7 @@ class BaseComponent:
         self.page = page
 
     def check_current_url(self, expected_url: Pattern[str]):
-        step = f'Checking the current url at url: "{expected_url}"'
+        step = f'Checking the current url at url: "{expected_url.pattern}"'
 
         with allure.step(step):
             logger.info(step)
